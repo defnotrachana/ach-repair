@@ -14,11 +14,12 @@ export default function UploadPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFile = (file: File) => {
-    if (!file.name.endsWith('.txt') && !file.name.endsWith('.csv') && !file.name.endsWith('.ach')) {
+    const validExtensions = ['.txt', '.csv', '.ach', '.nacha'];
+    if (!validExtensions.some(ext => file.name.toLowerCase().endsWith(ext))) {
       toast({
         variant: "destructive",
         title: "Invalid File",
-        description: "Please upload an ACH format file (.txt, .csv, .ach)",
+        description: "Please upload a NACHA format file (.txt, .ach, .nacha, .csv)",
       });
       return;
     }
@@ -71,7 +72,7 @@ export default function UploadPage() {
           type="file" 
           ref={fileInputRef} 
           className="hidden" 
-          accept=".txt,.csv,.ach"
+          accept=".txt,.csv,.ach,.nacha"
           onChange={(e) => e.target.files && handleFile(e.target.files[0])}
         />
         
@@ -88,7 +89,7 @@ export default function UploadPage() {
             </div>
             <div className="text-xl font-bold text-foreground">Click or drag file to upload</div>
             <p className="text-muted-foreground text-sm max-w-sm">
-              Supports standard NACHA formatted files (.txt, .ach). Maximum file size 50MB.
+              Supports NACHA formatted files (.txt, .ach, .nacha, .csv). Maximum file size 50MB.
             </p>
             <Button className="mt-4 shadow-lg shadow-primary/20">Select File</Button>
           </div>
@@ -120,6 +121,10 @@ export default function UploadPage() {
                   </div>
                   
                   <div className="flex items-center gap-6">
+                    <div className="text-right">
+                      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Total</p>
+                      <p className="font-bold font-mono text-foreground">{file.totalTransactions}</p>
+                    </div>
                     <div className="text-right">
                       <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Returns</p>
                       <p className="font-bold font-mono text-destructive">{file.errorTransactions}</p>
