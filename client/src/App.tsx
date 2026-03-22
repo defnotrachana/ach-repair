@@ -11,6 +11,7 @@ import WorkbenchPage from "@/pages/workbench";
 import ApprovalsPage from "@/pages/approvals";
 import UploadPage from "@/pages/upload";
 import DashboardPage from "@/pages/dashboard";
+import AssistantPage from "@/pages/assistant";
 
 function Router() {
   return (
@@ -20,6 +21,7 @@ function Router() {
         <Route path="/approvals" component={ApprovalsPage} />
         <Route path="/upload" component={UploadPage} />
         <Route path="/dashboard" component={DashboardPage} />
+        <Route path="/assistant" component={AssistantPage} />
         <Route component={NotFound} />
       </Switch>
     </MainLayout>

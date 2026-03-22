@@ -5,7 +5,8 @@ import {
   UploadCloud, 
   LayoutDashboard, 
   ShieldCheck,
-  Zap
+  Zap,
+  MessageSquareMore
 } from "lucide-react";
 import {
   Sidebar,
@@ -24,6 +25,10 @@ const items = [
   { title: "Manager Approvals", url: "/approvals", icon: CheckSquare },
   { title: "Upload ACH", url: "/upload", icon: UploadCloud },
   { title: "Performance", url: "/dashboard", icon: LayoutDashboard },
+];
+
+const aiItems = [
+  { title: "AI Co-pilot", url: "/assistant", icon: MessageSquareMore },
 ];
 
 export function AppSidebar() {
@@ -51,15 +56,10 @@ export function AppSidebar() {
                 const isActive = location === item.url;
                 return (
                   <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton 
-                      asChild 
+                    <SidebarMenuButton
+                      asChild
                       isActive={isActive}
-                      className={`
-                        transition-all duration-200 py-6
-                        ${isActive 
-                          ? 'bg-primary/10 text-primary font-semibold border-r-4 border-primary rounded-none' 
-                          : 'text-sidebar-foreground hover:bg-sidebar-accent/50'}
-                      `}
+                      className={`transition-all duration-200 py-6 ${isActive ? 'bg-primary/10 text-primary font-semibold border-r-4 border-primary rounded-none' : 'text-sidebar-foreground hover:bg-sidebar-accent/50'}`}
                     >
                       <Link href={item.url} className="flex items-center gap-3">
                         <item.icon className={`w-5 h-5 ${isActive ? 'text-primary' : 'text-muted-foreground'}`} />
@@ -67,7 +67,35 @@ export function AppSidebar() {
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
-                )
+                );
+              })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup className="mt-2">
+          <SidebarGroupLabel className="text-xs uppercase tracking-wider text-muted-foreground mb-2">AI Tools</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {aiItems.map((item) => {
+                const isActive = location === item.url;
+                return (
+                  <SidebarMenuItem key={item.title}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={isActive}
+                      className={`transition-all duration-200 py-6 ${isActive ? 'bg-purple-500/10 text-purple-400 font-semibold border-r-4 border-purple-500 rounded-none' : 'text-sidebar-foreground hover:bg-sidebar-accent/50'}`}
+                    >
+                      <Link href={item.url} className="flex items-center gap-3">
+                        <item.icon className={`w-5 h-5 ${isActive ? 'text-purple-400' : 'text-muted-foreground'}`} />
+                        <span>{item.title}</span>
+                        {!isActive && (
+                          <span className="ml-auto text-[9px] bg-purple-500/20 text-purple-300 px-1.5 py-0.5 rounded font-bold uppercase tracking-wide">AI</span>
+                        )}
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
               })}
             </SidebarMenu>
           </SidebarGroupContent>

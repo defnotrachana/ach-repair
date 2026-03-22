@@ -113,6 +113,30 @@ export function useUploadFile() {
 }
 
 // ==========================================
+// ASSISTANT
+// ==========================================
+
+export type ChatMessage = { role: 'user' | 'assistant'; content: string };
+
+export function useAssistantChat() {
+  return useMutation({
+    mutationFn: async ({ messages, transactionId }: { messages: ChatMessage[]; transactionId?: number }) => {
+      const res = await fetch(api.assistant.chat.path, {
+        method: api.assistant.chat.method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages, transactionId }),
+        credentials: "include",
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({ message: "Assistant unavailable" }));
+        throw new Error(err.message);
+      }
+      return await res.json() as { reply: string };
+    },
+  });
+}
+
+// ==========================================
 // DASHBOARD
 // ==========================================
 

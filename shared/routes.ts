@@ -66,6 +66,19 @@ export const api = {
         200: z.any(),
       }
     }
+  },
+  assistant: {
+    chat: {
+      method: 'POST' as const,
+      path: '/api/assistant/chat' as const,
+      input: z.object({
+        messages: z.array(z.object({ role: z.enum(['user', 'assistant']), content: z.string() })),
+        transactionId: z.number().optional(),
+      }),
+      responses: {
+        200: z.object({ reply: z.string() }),
+      }
+    }
   }
 };
 
