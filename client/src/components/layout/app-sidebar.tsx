@@ -1,23 +1,16 @@
 import { Link, useLocation } from "wouter";
-import { 
-  Briefcase, 
-  CheckSquare, 
-  UploadCloud, 
-  LayoutDashboard, 
-  ShieldCheck,
-  Zap,
-  MessageSquareMore
-} from "lucide-react";
+import { Briefcase, CheckSquare, LayoutDashboard, MessageSquareMore, ShieldCheck, UploadCloud, Zap } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
+  SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarHeader,
+  SidebarRail,
 } from "@/components/ui/sidebar";
 
 const items = [
@@ -27,29 +20,32 @@ const items = [
   { title: "Performance", url: "/dashboard", icon: LayoutDashboard },
 ];
 
-const aiItems = [
-  { title: "AI Co-pilot", url: "/assistant", icon: MessageSquareMore },
-];
+const toolItems = [{ title: "Case Helper", url: "/assistant", icon: MessageSquareMore }];
 
 export function AppSidebar() {
   const [location] = useLocation();
 
   return (
-    <Sidebar>
-      <SidebarHeader className="px-6 py-6 flex flex-row items-center gap-3">
-        <div className="bg-primary/10 p-2 rounded-xl text-primary">
-          <ShieldCheck className="w-6 h-6" />
-        </div>
-        <div className="flex flex-col">
-          <span className="font-display font-bold text-lg leading-none">AutoRepair</span>
-          <span className="text-xs text-muted-foreground font-medium flex items-center gap-1">
-            <Zap className="w-3 h-3 text-purple-500" /> AI-Powered
-          </span>
+    <Sidebar collapsible="icon" className="border-r border-sidebar-border/70">
+      <SidebarHeader className="gap-3 px-4 py-5 group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:px-2">
+        <div className="flex items-center gap-3 group-data-[collapsible=icon]:justify-center">
+          <div className="rounded-2xl bg-primary/10 p-2.5 text-primary ring-1 ring-primary/15">
+            <ShieldCheck className="h-5 w-5" />
+          </div>
+          <div className="min-w-0 group-data-[collapsible=icon]:hidden">
+            <span className="block font-display text-lg font-bold leading-none text-sidebar-foreground">AutoRepair</span>
+            <span className="mt-1 flex items-center gap-1 text-xs font-medium text-sidebar-foreground/70">
+              <Zap className="h-3 w-3 text-amber-500" /> ACH operations workspace
+            </span>
+          </div>
         </div>
       </SidebarHeader>
-      <SidebarContent>
+
+      <SidebarContent className="px-2 pb-3">
         <SidebarGroup>
-          <SidebarGroupLabel className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Operations</SidebarGroupLabel>
+          <SidebarGroupLabel className="px-2 text-[11px] uppercase tracking-[0.18em] text-sidebar-foreground/55">
+            Operations
+          </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {items.map((item) => {
@@ -59,10 +55,15 @@ export function AppSidebar() {
                     <SidebarMenuButton
                       asChild
                       isActive={isActive}
-                      className={`transition-all duration-200 py-6 ${isActive ? 'bg-primary/10 text-primary font-semibold border-r-4 border-primary rounded-none' : 'text-sidebar-foreground hover:bg-sidebar-accent/50'}`}
+                      tooltip={item.title}
+                      className={`h-11 rounded-xl px-3 ${
+                        isActive
+                          ? "bg-primary/12 text-primary shadow-sm ring-1 ring-primary/15"
+                          : "text-sidebar-foreground/75 hover:bg-sidebar-accent/70 hover:text-sidebar-foreground"
+                      }`}
                     >
                       <Link href={item.url} className="flex items-center gap-3">
-                        <item.icon className={`w-5 h-5 ${isActive ? 'text-primary' : 'text-muted-foreground'}`} />
+                        <item.icon className={`h-4.5 w-4.5 ${isActive ? "text-primary" : "text-muted-foreground"}`} />
                         <span>{item.title}</span>
                       </Link>
                     </SidebarMenuButton>
@@ -73,25 +74,29 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
 
-        <SidebarGroup className="mt-2">
-          <SidebarGroupLabel className="text-xs uppercase tracking-wider text-muted-foreground mb-2">AI Tools</SidebarGroupLabel>
+        <SidebarGroup className="mt-4">
+          <SidebarGroupLabel className="px-2 text-[11px] uppercase tracking-[0.18em] text-sidebar-foreground/55">
+            Tools
+          </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {aiItems.map((item) => {
+              {toolItems.map((item) => {
                 const isActive = location === item.url;
                 return (
                   <SidebarMenuItem key={item.title}>
                     <SidebarMenuButton
                       asChild
                       isActive={isActive}
-                      className={`transition-all duration-200 py-6 ${isActive ? 'bg-purple-500/10 text-purple-400 font-semibold border-r-4 border-purple-500 rounded-none' : 'text-sidebar-foreground hover:bg-sidebar-accent/50'}`}
+                      tooltip={item.title}
+                      className={`h-11 rounded-xl px-3 ${
+                        isActive
+                          ? "bg-orange-500/12 text-orange-600 shadow-sm ring-1 ring-orange-500/15"
+                          : "text-sidebar-foreground/75 hover:bg-sidebar-accent/70 hover:text-sidebar-foreground"
+                      }`}
                     >
                       <Link href={item.url} className="flex items-center gap-3">
-                        <item.icon className={`w-5 h-5 ${isActive ? 'text-purple-400' : 'text-muted-foreground'}`} />
+                        <item.icon className={`h-4.5 w-4.5 ${isActive ? "text-orange-600" : "text-muted-foreground"}`} />
                         <span>{item.title}</span>
-                        {!isActive && (
-                          <span className="ml-auto text-[9px] bg-purple-500/20 text-purple-300 px-1.5 py-0.5 rounded font-bold uppercase tracking-wide">AI</span>
-                        )}
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -101,6 +106,8 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
+
+      <SidebarRail />
     </Sidebar>
   );
 }
